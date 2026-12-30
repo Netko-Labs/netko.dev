@@ -1,4 +1,4 @@
-import { github, netkoCloud } from '@/content/links'
+import { github } from '@/content/links'
 import type { Layer } from '@/types'
 
 export const layers: Layer[] = [
@@ -7,8 +7,8 @@ export const layers: Layer[] = [
     name: 'Netko Cloud',
     role: 'Infrastructure',
     text: 'Full desktops in the cloud for AI agents, each in its own secure sandbox. Deploy your team’s agents, or build your own product on\u00a0top.',
-    href: netkoCloud,
-    linkLabel: 'netko.cloud',
+    href: github,
+    linkLabel: 'Netko Labs on GitHub',
     icon: '/images/netko-cloud-light.svg',
     nightIcon: '/images/netko-cloud-dark.svg',
   },

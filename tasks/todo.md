@@ -18,7 +18,7 @@
 
 - [x] Rebuild the homepage as "Day and night": the four layers in order, then the tools.
 - [x] Remove the waitlist, product pages and old design. Redirect the old addresses.
-- [ ] Publish netko.cloud before this version of netko.dev, because the page links to it.
+- [ ] When netko.cloud is live, revert the commit that points Netko Cloud links to GitHub.
 - [ ] Redraw the Netko Cloud and DashiOs scenes to match their new descriptions.
 - [ ] Try the page on a real iPhone, a real Android phone and Firefox.
 - [ ] Record one job running through Washi, Toasti and DashiOs.

@@ -4,7 +4,7 @@ import { Dark, Hero, LayerScreen, Morning, Whole } from '@/components/day-night/
 import { SunCord } from '@/components/day-night/sun-cord'
 import { Tools } from '@/components/tools'
 import { layers } from '@/content/layers'
-import { netkoCloud } from '@/content/links'
+import { github } from '@/content/links'
 import { useDayNight } from '@/hooks/use-day-night'
 
 export function LandingPage() {
@@ -16,8 +16,8 @@ export function LandingPage() {
       <div className="show">
         <div className="stage">
           <Brand />
-          <a className="door" href={netkoCloud}>
-            netko.cloud
+          <a className="door" href={github}>
+            GitHub
           </a>
           <i className="ruler" />
           <Cast />

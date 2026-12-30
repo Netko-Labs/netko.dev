@@ -20,13 +20,13 @@ Cloudflare Workers serves static assets from `dist/` on `netko.dev` and `www.net
 
 `public/_redirects` sends the old `/products/*` pages to each product’s own site and `/blog/*` to the homepage. Point Toasti to toasti.dev there and in `src/content/layers.ts` when that domain responds.
 
-netko.dev has no signup, waitlist or form. It links to `https://netko.cloud`, which must be live before this version is published.
+netko.dev has no signup, waitlist or form. Netko Cloud links go to GitHub until `https://netko.cloud` is live. Then revert the commit “point Netko Cloud links to GitHub”.
 
 ## Brand
 
 Stream is the Netko Labs logo, a cat with three trails: `public/images/stream.svg` on black, `stream-ink.svg` on white. The adaptive favicon has larger eyes and simpler trails. The Netko Cloud logo is a purple laptop with cat ears: `netko-cloud-{light,dark}.svg`. Don’t redraw the laptop; `src/components/laptop.tsx` and `src/styles/laptop.css` are the approved drawing.
 
-The page is pure black and pure white with one typeface, Onest, served from `public/fonts/`. The social card `public/og-card.png` is the first screen at 1200 × 630 without the hint and the netko.cloud link. Retake it when that screen changes. The older private brand sync command overwrites the icons and card. Never edit `src/generated/` or add private brand source here.
+The page is pure black and pure white with one typeface, Onest, served from `public/fonts/`. The social card `public/og-card.png` is the first screen at 1200 × 630 without the hint and the corner link. Retake it when that screen changes. The older private brand sync command overwrites the icons and card. Never edit `src/generated/` or add private brand source here.
 
 ## Copy
 
