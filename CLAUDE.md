@@ -18,7 +18,7 @@ bun run deploy   # Build and deploy to Cloudflare Workers
 
 Cloudflare Workers serves static assets from `dist/` on `netko.dev` and `www.netko.dev`. Missing URLs use a static 404 page. `public/_headers` sets security and cache headers. The workflow in `.github/workflows/deploy.yml` builds pull requests and deploys on pushes to main. It uses the secret `CLOUDFLARE_API_TOKEN` and variable `CLOUDFLARE_ACCOUNT_ID`.
 
-`public/_redirects` sends the old `/products/*` pages to each product’s own site and `/blog/*` to the homepage. Point Toasti to toasti.dev there and in `src/content/layers.ts` when that domain responds.
+`public/_redirects` sends the old `/products/*` pages to each product’s own site and `/blog/*` to the homepage. Don’t add a `/products/*` catch-all: in production it beats the specific rules, though `wrangler dev` says otherwise. Point Toasti to toasti.dev there and in `src/content/layers.ts` when that domain responds.
 
 netko.dev has no signup, waitlist or form. Netko Cloud links go to GitHub until `https://netko.cloud` is live. Then revert the commit “point Netko Cloud links to GitHub”.
 
