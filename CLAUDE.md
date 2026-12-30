@@ -41,6 +41,7 @@ Netko-Labs/netko.dev uses React 19, Vite and TypeScript. The page uses plain CSS
 - `timeline.ts` says where each screen begins. `stage.ts` turns scroll into screens. `cord.ts` is the sun you can pull, `cast.ts` the laptops, `lights.ts` day and night, `reading.ts` the keyboard.
 - The server HTML is the still version: `<html class="plain">`. The script in `index.html` opens the stage before first paint and closes it if the app never starts. Reduced motion, no JavaScript and windows under 520 px tall keep the still version, so every scene exists twice: `Cast` and `Still` in `src/components/day-night/actors.tsx`.
 - Light and dark follow the story, not the system theme. `CUT_GAP` and `PULL_GAP` keep flips under three a second. Keep them.
+- `STARTS` sets how much scroll each screen takes. Touch screens also snap, one screen a swipe (`STOPS`). `--show` in `base.css` must stay the last start plus one stage height.
 - Styles are in `src/styles/`, and the import order in `src/index.css` matters. The CSS minifier drops `@media not all and (…)`.
 - The blog is paused. The three articles stay in `src/content/posts.ts`, with no route or component.
 

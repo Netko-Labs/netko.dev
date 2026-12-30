@@ -3,6 +3,13 @@ main { position: relative; overflow-x: clip }
 
 .show { position: relative; height: var(--show); pointer-events: none }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; pointer-events: none }
+.stop { position: absolute; left: 0; width: 1px; height: 100svh; visibility: hidden; scroll-snap-align: start; scroll-snap-stop: always }
+/* One swipe, one screen. Touch only: a mouse wheel moves in small notches, and stops would pull it back. */
+@media (pointer: coarse) {
+  :root:not(.plain) { scroll-snap-type: y mandatory }
+  :root:not(.plain) .tools { scroll-snap-align: start; scroll-snap-stop: always }
+}
+.plain .stop { display: none }
 .brand { position: absolute; z-index: 30; left: var(--lid-side); top: 4.4svh; display: flex; align-items: center; gap: .45em; font-weight: 700; font-size: clamp(19px, min(1.7vw, 3.2svh), 30px); letter-spacing: -.02em }
 .brand img { width: 1.9em; height: 1.9em }
 .door { position: absolute; z-index: 30; right: var(--lid-side); top: 4.4svh; height: 1.9em; display: none; align-items: center; pointer-events: auto; font-weight: 700; font-size: clamp(19px, min(1.7vw, 3.2svh), 30px); letter-spacing: -.02em; text-underline-offset: .2em; text-decoration-thickness: .08em }

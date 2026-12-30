@@ -5,11 +5,15 @@ export const WHOLE = 6
 export const MORNING = 7
 export const TOOLS = 8
 
-// Where each screen begins, in stage heights. The stage lets go at the last one.
-export const STARTS = [0, 0.45, 1.05, 1.85, 2.45, 3.05, 3.65, 4.35, 4.8]
+// Where each screen begins, in stage heights. The stage lets go at the last one, so --show is that plus one.
+// Under about 1.1 a screen, a normal swipe skips screens.
+export const STARTS = [0, 0.7, 1.8, 3, 4.15, 5.3, 6.45, 7.7, 8.6]
 export const STAGE_END = STARTS[TOOLS]
-const EARLY_CLOUD = 0.7
+const EARLY_CLOUD = 1.15
 const SLACK = 0.04
+
+// Where a finger's swipe comes to rest: the first screen at the top, the others a little way in.
+export const STOPS = STARTS.slice(0, TOOLS).map((start, beat) => (beat === DAY ? 0 : start + 0.4))
 
 // A window lower than this gets the still page.
 export const LOWEST = 520

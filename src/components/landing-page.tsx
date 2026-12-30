@@ -6,6 +6,7 @@ import { Tools } from '@/components/tools'
 import { layers } from '@/content/layers'
 import { github } from '@/content/links'
 import { useDayNight } from '@/hooks/use-day-night'
+import { STOPS } from '@/lib/day-night/timeline'
 
 export function LandingPage() {
   const page = useDayNight()
@@ -29,6 +30,9 @@ export function LandingPage() {
           <Whole />
           <Morning />
         </div>
+        {STOPS.map((stop) => (
+          <i key={stop} className="stop" style={{ top: `${stop * 100}svh` }} />
+        ))}
       </div>
       <Tools />
     </main>
