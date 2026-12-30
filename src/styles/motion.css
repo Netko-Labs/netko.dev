@@ -1,0 +1,35 @@
+.who { transition: transform .46s cubic-bezier(.3, 1.35, .5, 1) }
+.is-measuring .who, .is-cutting .who, .is-cutting .nk-lid { transition: none }
+.who.is-away { opacity: 0; transition: none }
+.is-hopping > span { animation: hop .46s ease-out 1 }
+.is-rising > span { animation: rise .44s cubic-bezier(.2, 1.35, .4, 1) 1 }
+.is-thud > span { animation: thud .26s ease-out 1 }
+.is-falling .nk-lid { transition: transform .26s cubic-bezier(.55, 0, .9, .45) }
+.is-startled > span { animation: startle .5s ease-out 1 }
+.is-startled s { scale: 1.12 1.32 }
+.nk s { transition: transform .16s cubic-bezier(.2, .8, .2, 1), scale .18s }
+
+.cast { --tow: -26% }
+.cast .thing > * { transform-box: view-box; transform-origin: 50% 100% }
+.at-washi .page > * { animation: land .45s .12s cubic-bezier(.3, 1.5, .5, 1) backwards }
+.cast .page g path { stroke-dasharray: 70; animation: none }
+.at-washi .page g path { animation: write .3s cubic-bezier(.2, .8, .2, 1) backwards; transform-box: fill-box; transform-origin: 0 50% }
+.at-washi .page g path:nth-child(1) { animation-delay: .45s }
+.at-washi .page g path:nth-child(2) { animation-delay: .65s }
+.at-washi .page g path:nth-child(3) { animation-delay: .85s }
+.at-washi .page g path:nth-child(4) { animation-delay: 1.05s }
+.at-toasti .blue .nk, .cast.at-toasti .cursor > * { animation: tow 1.05s cubic-bezier(.3, 0, .3, 1) backwards }
+.at-toasti .skid > * { animation: skid 1.05s ease-out backwards }
+.at-dashi .ask > * { animation: land .4s .45s cubic-bezier(.3, 1.6, .5, 1) backwards }
+.at-cloud .orange .nk, .at-cloud .blue .nk, .at-cloud .yellow .nk { animation: drift 3.2s ease-in-out infinite alternate }
+.at-cloud .blue .nk { animation-delay: -1.3s } .at-cloud .yellow .nk { animation-delay: -2.4s }
+
+@keyframes hop { 40% { transform: translateY(-9%) scale(.98, 1.03) } 82% { transform: scale(1.03, .97) } }
+@keyframes land { 0% { transform: translateY(14%) scale(0) } }
+@keyframes write { 0% { transform: scaleX(0) } }
+@keyframes rise { 0% { transform: translateY(60%) } }
+@keyframes thud { 0% { transform: translateY(1.4%) } 60% { transform: translateY(-.4%) } }
+@keyframes tow { 0% { translate: var(--tow) 0 } 30%, 38% { translate: calc(var(--tow) * .75) 0 } 64%, 72% { translate: calc(var(--tow) * .3) 0 } }
+@keyframes skid { 0%, 60% { opacity: 0 } }
+@keyframes drift { 0% { translate: 0 3% } 100% { translate: 0 -5% } }
+@keyframes startle { 14% { transform: translateY(-5%) scale(.97, 1.05) } 46% { transform: scale(1.035, .955) } 72% { transform: scale(.99, 1.01) } }

@@ -1,0 +1,32 @@
+.tools { position: relative; z-index: 10; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(32px, 7svh, 72px); padding: clamp(56px, 10svh, 112px) calc(var(--lid-side) + var(--pad)); background: var(--ground); color: var(--ink) }
+.tools h2 { font-weight: 800; font-size: min(6.4vw, 11.5svh); letter-spacing: -.05em; line-height: .98; margin-left: -.04em }
+.tools h2 span { display: block }
+.tools ul { list-style: none; padding: 0; display: grid; gap: clamp(22px, 4.6svh, 48px) }
+.tools li { position: relative; display: grid; grid-template-columns: clamp(64px, 6.4vw, 104px) 4fr 6fr; column-gap: clamp(20px, 2.6vw, 48px); align-items: center }
+.tools img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain }
+.tools h3 { font-weight: 800; font-size: clamp(30px, 3.3vw, 60px); letter-spacing: -.045em; line-height: 1 }
+.tools h3 a { text-decoration: none }
+.tools h3 a::after { content: ''; position: absolute; inset: -10px }
+.tools li:hover h3 a { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em }
+.tools h3 a:focus-visible { outline: none }
+.tools h3 a:focus-visible::after { outline: 3px solid var(--ink); border-radius: 12px }
+.tools p { font-size: clamp(17px, 1.45vw, 34px); line-height: 1.4; text-wrap: pretty }
+.tools .kind { font-weight: 600; margin-top: .35em }
+.tools .source { display: block; margin-top: .3em; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .07em }
+
+@media (max-width: 999px) {
+  .tools { padding-inline: var(--lid-side) }
+  .tools h2 { font-size: min(12.4vw, 9svh) }
+  .tools li { grid-template-columns: clamp(60px, 13vw, 96px) 1fr; column-gap: 18px; row-gap: 10px }
+  .tools li > p { grid-column: 2 }
+  .tools h3 { font-size: clamp(28px, 6vw, 48px) }
+  .tools p { font-size: clamp(17px, 2.5vw, 22px) }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10) {
+  .tools h2 { font-size: min(10.7vw, 9svh) }
+  .tools p { font-size: clamp(17px, 2.5vw, 22px) }
+}
+@media (max-height: 519px) {
+  .tools h2 { font-size: min(7vw, 56px) }
+  .tools h3 { font-size: 30px }
+}

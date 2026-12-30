@@ -1,0 +1,100 @@
+main { position: relative; overflow-x: clip }
+.narrow { display: none }
+
+.show { position: relative; height: var(--show); pointer-events: none }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; pointer-events: none }
+.brand { position: absolute; z-index: 30; left: var(--lid-side); top: 4.4svh; display: flex; align-items: center; gap: .45em; font-weight: 700; font-size: clamp(19px, min(1.7vw, 3.2svh), 30px); letter-spacing: -.02em }
+.brand img { width: 1.9em; height: 1.9em }
+.door { position: absolute; z-index: 30; right: var(--lid-side); top: 4.4svh; height: 1.9em; display: none; align-items: center; pointer-events: auto; font-weight: 700; font-size: clamp(19px, min(1.7vw, 3.2svh), 30px); letter-spacing: -.02em; text-underline-offset: .2em; text-decoration-thickness: .08em }
+.door::after { content: ''; position: absolute; inset: -11px }
+.has-door .door { display: flex }
+.ruler { position: absolute; left: 0; top: var(--floor); width: 1px; height: 100svh; visibility: hidden }
+.still, .flat { display: none }
+
+.beat { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 20 }
+.beat.is-on { opacity: 1 }
+.is-on .say > * { pointer-events: auto; width: fit-content }
+.say { position: absolute; left: var(--lid-side); top: var(--top); width: 45vw }
+.say > * { max-width: 25em }
+h1, h2 { font-weight: 800; letter-spacing: -.05em; line-height: .97; margin-left: -.045em }
+h1, .say h2 { max-width: none }
+h1 span, .dark h2 span, .whole h2 span { display: block; white-space: nowrap }
+h1 { font-size: min(7.1vw, 14.6svh) }
+.hint { position: absolute; top: calc(77svh - 1.5em); left: 0; font-weight: 700; font-size: clamp(20px, min(1.9vw, 3.6svh), 48px); letter-spacing: -.02em }
+.dark h2 { font-size: min(8.2vw, 17svh) }
+.dark p { text-wrap: balance; margin-top: 1.1em; font-size: 1.12em }
+.layer h2 { display: flex; align-items: center; gap: .2em; font-size: min(7.8vw, 15.5svh); white-space: nowrap }
+.layer h2 img { width: .98em; height: .98em; object-fit: contain }
+.layer h2 img[src*=webp] { border-radius: 22% }
+.layer h2 a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none }
+.role { margin-top: 1em; font-weight: 700 }
+.role + p { margin-top: .3em; text-wrap: pretty }
+.where, .github { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: .2em; text-decoration-thickness: .08em }
+.whole .say { width: 66vw }
+.whole h2 { font-size: min(6.1vw, 11.2svh) }
+.whole h2 span:nth-child(3) { margin-top: .16em }
+.dark.is-telling h2 span:nth-child(2) { animation: untold .33s backwards }
+.dark.is-telling p { animation: untold .9s backwards }
+@keyframes untold { 0%, 99.9% { opacity: 0 } }
+.morning .say { width: 90vw; top: 13svh }
+.morning h2 { font-size: min(13.9vw, 27svh); line-height: .9; white-space: nowrap }
+.morning h2 span { display: inline }
+.o { font-style: normal; margin: 0 .035em }
+.is-o .o { color: transparent }
+.morning .say > p { max-width: 21em; margin-top: 1em }
+.morning .say > .doors { margin-top: 1em; display: flex; align-items: center; gap: 1.4em }
+:root.night .brand .by-day, :root:not(.night) .brand .by-night, .beat.night .by-day, .beat.day .by-night { display: none !important }
+.go { white-space: nowrap; display: inline-flex; align-items: center; min-height: 2.7em; padding: 0 1.3em; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 700; font-size: 1.1em; text-decoration: none }
+.go:focus-visible { border-radius: 99px }
+.go:hover { transform: scale(1.04) }
+
+.rig { position: absolute; z-index: 40; inset: 0 0 auto; height: calc(var(--show) - 100svh); pointer-events: none }
+.is-behind .rig { z-index: 0 }
+.hook { position: sticky; top: 0; height: 0; margin-left: var(--cord-x, 73%) }
+.cord { --orb: clamp(84px, min(12vw, 19svh), 300px); position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; transform-origin: 0 0; transform: translateY(calc(var(--floor) - .884 * min(43vw, 74svh) - 1.05 * var(--orb))) }
+.line { position: absolute; z-index: 1; bottom: -4px; left: calc(var(--orb) * -.0275); width: calc(var(--orb) * .055); height: 130svh; background: var(--ink) }
+.orb { position: absolute; left: calc(var(--orb) / -2); top: -2px; width: var(--orb); height: var(--orb); border-radius: 50%; background: #f6c400; border: calc(var(--orb) * .083) solid var(--ink); outline: 6px solid var(--ground); transform-origin: 50% 0; pointer-events: auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent }
+.is-held, .is-held .orb { cursor: grabbing }
+.moon { position: absolute; inset: calc(var(--orb) * -.083); width: var(--orb); height: var(--orb); display: none; transform: rotate(14deg); pointer-events: none }
+.night .orb { background: none; border-color: transparent; outline: 0 }
+.night .moon { display: block }
+
+
+@media (max-width: 999px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10) {
+  :root { --lid-side: 5.6vw; --top: 59.5svh; --floor: 56svh; --cord-x: 50%; --body: clamp(17px, min(4.7vw, 2.15svh), 26px) }
+  .brand, .door { top: 2.6svh }
+  .cord { --orb: min(22vw, 10.4svh); transform: translateY(calc(var(--floor) - .884 * min(84vw, 40svh) - 1.05 * var(--orb))) }
+  .say, .whole .say { width: 88.8vw }
+  h1 { font-size: min(12vw, 7.4svh) }
+  .hint { position: static; margin-top: 1.1em; font-size: clamp(19px, 3.4vw, 34px); line-height: 1.25 }
+  .dark h2 { font-size: min(13.6vw, 7.8svh) }
+  .dark p { margin-top: .6em }
+  .layer h2 { font-size: min(11.6vw, 7.6svh) }
+  .role { margin-top: .6em; white-space: nowrap }
+  .narrow { display: inline }
+  .cast { --tow: -7% }
+  .whole h2 { font-size: min(10.2vw, 5.7svh) }
+  .morning h2 { line-height: .82 }
+  .morning h2 span { display: block }
+  .morning h2 span:first-child { font-size: min(36vw, 17svh) }
+  .morning h2 .by-day, .morning h2 .by-night { font-size: min(21.6vw, 10.2svh); line-height: 1 }
+  .morning .say > .doors { gap: 1.1em }
+  :root:not(.plain) .morning .say { top: 9.5svh }
+  :root:not(.plain) .morning .say > :not(h2) { position: absolute; margin: 0; top: 58svh }
+  :root:not(.plain) .morning .say > .doors { top: 71.5svh }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2) and (min-height: 740px), (max-aspect-ratio: 11/10) and (min-height: 740px) {
+  :root:not(.plain) .layer .say { top: 62.5svh }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2) and (max-height: 620px), (max-aspect-ratio: 11/10) and (max-height: 620px) {
+  :root { --floor: 48svh; --top: 51svh }
+}
+@media (max-width: 400px) {
+  .brand { gap: .3em }
+  .brand, .door { font-size: 16px }
+  .brand img { width: 1.6em; height: 1.6em }
+  .door { height: 1.6em }
+}
+@media (forced-colors: active) {
+  .cast, .still, .rig, .missing .nk { forced-color-adjust: none }
+}

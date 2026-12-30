@@ -1,0 +1,104 @@
+/* Where everybody stands, for the live stage and the still page alike.
+   --c middle and --f floor of the scene, --l width of the big laptop. --x and --y are counted in --l, --s is the size against --l. */
+.cast, .still { --c: 73vw; --f: var(--floor); --l: min(43vw, 74svh); position: absolute; inset: 0; pointer-events: none }
+.who, .thing { --x: 0; --y: 0; --s: 1; --r: 0deg; position: absolute; left: 0; top: 0; width: var(--l); z-index: 5; transform-origin: 50% 100%; transform: translate(calc(var(--at, var(--c)) + var(--x) * var(--l) - 50%), calc(var(--f) - var(--y) * var(--l) - 100%)) rotate(var(--r)) scale(var(--s)) }
+.who > span { position: relative; display: block; transform-origin: 50% 100% }
+.who .nk { --w: var(--l) }
+.thing { height: auto; z-index: 9; overflow: visible }
+.mug { position: absolute; right: 7%; bottom: 7.4%; width: 21%; height: auto; overflow: visible }
+.cast .mug, .cast .thing { opacity: 0 }
+.at-day .mug, .at-cloud .mug, .at-morning .mug, .at-washi .page, .at-toasti .cursor, .at-toasti .skid, .at-dashi .ask { opacity: 1 }
+.night .at-day .mug, .night .at-morning .mug { opacity: 0 }
+
+.at-dark .orange, .at-dark .blue, .at-dark .yellow { --s: .405 }
+.at-dark .orange { --at: 4vw } .at-dark .blue { --at: 22.6vw } .at-dark .yellow { --at: 41.2vw }
+.at-morning .purple { --s: .74 }
+.at-morning .yellow, .at-morning .orange, .at-morning .blue { --s: .27 }
+.at-morning .yellow { --at: 11.4vw } .at-morning .orange { --at: 26vw } .at-morning .blue { --at: 40.6vw }
+
+.at-washi .orange { --x: -.43; --s: .66 }
+.at-washi .pink { --x: .27; --s: .66 }
+.at-washi .page { --x: -.08; --y: .12; --s: .3; --r: -5deg }
+.at-washi .orange .nk { --dx: .55 !important; --dy: .1 !important }
+.at-washi .pink .nk { --dx: -.55 !important; --dy: .1 !important }
+
+.at-toasti .blue { --x: -.13; --y: .068; --s: .8; --r: -10deg }
+.at-toasti .cursor { --x: .34; --y: .16; --s: .36 }
+.at-toasti .skid { --x: -.66; --s: .2 }
+.at-toasti .blue .nk { --dx: 1 !important; --dy: .15 !important }
+
+.at-dashi .yellow { --x: .02; --y: -.24; --s: 1.16 }
+.at-dashi .ask { --x: -.78; --y: .1; --s: .38 }
+.at-dashi .yellow s { transform: none }
+
+.at-cloud .purple { --s: .8 }
+.at-cloud .orange { --x: -.42; --y: .28; --s: .36 }
+.at-cloud .blue { --x: 0; --y: .47; --s: .36 }
+.at-cloud .yellow { --x: .41; --y: .28; --s: .36 }
+
+.at-whole .who { --s: .4 }
+.at-whole .orange { --at: 12vw } .at-whole .pink { --at: 31vw } .at-whole .green { --at: 50vw }
+.at-whole .yellow { --at: 69vw } .at-whole .blue { --at: 88vw }
+
+@media (max-width: 999px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10) {
+  .cast, .still { --c: 50vw; --l: min(84vw, 40svh) }
+  .at-dark .orange, .at-dark .blue, .at-dark .yellow { --f: 97svh; --s: .42 }
+  .at-dark .orange { --at: 11vw } .at-dark .blue { --at: 50vw } .at-dark .yellow { --at: 89vw }
+  .at-washi .orange { --x: -.35; --s: .68 } .at-washi .pink { --x: .35; --s: .68 } .at-washi .page { --x: 0; --s: .3 }
+  .at-toasti .blue { --x: -.08; --s: .82 } .at-toasti .cursor { --x: .38; --s: .34 } .at-toasti .skid { --x: -.52; --s: .12 }
+  .at-dashi .yellow { --x: .17; --y: 0; --s: .96 } .at-dashi .ask { --x: -.44; --y: .28; --s: .24 }
+  .at-cloud .orange { --x: -.38; --s: .34 } .at-cloud .yellow { --x: .38; --s: .34 } .at-cloud .blue { --s: .34 }
+  .at-whole .who { --s: .355 }
+  .at-whole .green { --at: calc(50vw - .39 * var(--l)) } .at-whole .yellow { --at: 50vw } .at-whole .blue { --at: calc(50vw + .39 * var(--l)) }
+  .at-whole .orange, .at-whole .pink { --y: .37 }
+  .at-whole .orange { --at: calc(50vw - .195 * var(--l)) } .at-whole .pink { --at: calc(50vw + .195 * var(--l)) }
+  .at-morning .who { --f: 65svh }
+  .at-morning .orange { display: none }
+  .at-morning .purple { --s: .7 }
+  .at-morning .yellow, .at-morning .blue { --at: var(--c); --s: .2; --x: -.47 } .at-morning .blue { --x: .47 }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2) and (min-height: 740px), (max-aspect-ratio: 11/10) and (min-height: 740px) {
+  .at-washi, .at-toasti, .at-dashi, .at-cloud { --f: 59svh }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2) and (max-height: 620px), (max-aspect-ratio: 11/10) and (max-height: 620px) {
+  .cast, .still { --l: min(84vw, 34svh) }
+}
+@media (max-width: 999px) and (max-aspect-ratio: 3/2) and (max-height: 700px), (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  .at-dark .orange, .at-dark .blue, .at-dark .yellow { --s: .34 }
+}
+
+/* Still page: the same posters one under the other. Used for reduced motion, no script, or a window too low for the stage. */
+.plain .show { height: auto }
+.plain .stage { position: relative; height: auto; overflow: visible }
+.plain .cast { display: none }
+.plain .still { display: block }
+.plain .beat { position: relative; inset: auto; opacity: 1; background: var(--ground); color: var(--ink); min-height: 100svh; padding: var(--top) var(--lid-side) 6svh; overflow: hidden }
+.plain .at-dark ~ .say, .plain .say { position: relative; left: 0; top: 0 }
+.plain .beat a { pointer-events: auto }
+.plain .hint { top: 0; margin-top: 1.6em; position: static }
+.plain .rig { height: 100svh }
+.plain .orb { touch-action: auto; cursor: pointer }
+.plain .live { display: none }
+.plain .flat { display: inline }
+.plain .ruler { top: 0 }
+.plain .door { display: flex }
+.plain .morning { --top: 13svh }
+.plain .hook { position: absolute; top: 0 }
+.plain .cord { transform: none; top: calc(var(--floor) - .884 * min(43vw, 74svh) - 1.1 * var(--orb)) }
+.plain .hero .nk { --dy: -.6 }
+.plain .cloud .nk { --dy: .5 }
+@media (max-width: 999px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10) {
+  .plain .cord { top: calc(var(--floor) - .884 * min(84vw, 40svh) - 1.1 * var(--orb)) }
+  .plain .hook { margin-left: 50% }
+  .plain .dark { padding-bottom: 20svh }
+  .plain .layer, .plain .whole, .plain .morning { --top: 47.5svh; min-height: 82svh }
+  .plain .layer .still, .plain .whole .still, .plain .morning .who { --f: 44svh }
+}
+/* The opposite of the narrow query, spelled out because the CSS minifier drops `not all and (…)`. */
+@media (min-width: 1000px) and (min-aspect-ratio: 1101/1000), (min-aspect-ratio: 1501/1000) {
+  .plain .at-dashi .yellow { --y: 0; --s: .9 }
+}
+@media (max-height: 519px) {
+  .plain .at-morning .who:not(.purple) { display: none }
+  .plain .at-dashi .ask { --y: 0; --s: .3 }
+}

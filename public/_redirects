@@ -1,0 +1,11 @@
+/products/dashios https://dashios.dev/ 302
+/products/dashios/* https://dashios.dev/ 302
+/products/toasti https://github.com/Netko-Labs/toasti 302
+/products/toasti/* https://github.com/Netko-Labs/toasti 302
+/products/washi https://washi.bot/ 302
+/products/washi/* https://washi.bot/ 302
+/products/mirin https://mirin.netko.dev/ 302
+/products/mirin/* https://mirin.netko.dev/ 302
+/products/* / 302
+/blog / 302
+/blog/* / 302

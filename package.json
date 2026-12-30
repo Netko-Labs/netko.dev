@@ -1,21 +1,19 @@
 {
-  "name": "netko",
+  "name": "netko.dev",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && bun scripts/prerender.tsx",
     "lint": "eslint .",
+    "test": "bun test tests",
     "preview": "vite preview",
     "cf:dev": "bun run build && wrangler dev",
     "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0",
-    "@fontsource-variable/figtree": "^5.2.10",
-    "@fontsource-variable/outfit": "^5.2.8",
-    "@fontsource-variable/syne": "^5.2.7",
     "@tabler/icons-react": "^3.36.1",
     "@tailwindcss/vite": "^4.1.17",
     "class-variance-authority": "^0.7.1",

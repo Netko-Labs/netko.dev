@@ -1,0 +1,18 @@
+/* The Netko Cloud laptop. Give it a width: <span class="nk purple" style="--w:240px">. Height is .884 of the width, ears included. */
+.nk { --frame: #fff; --eye: #000; --colour: #b57dff; display: block; position: relative; box-sizing: border-box; width: var(--w); height: calc(var(--w) * .884); padding: calc(var(--w) * .16) 0 0; border: 0; background: none; font-size: 0; --in-out: cubic-bezier(.2, .8, .2, 1); -webkit-tap-highlight-color: transparent }
+button.nk { cursor: pointer; border-radius: calc(var(--w) * .06) }
+.nk::after { content: ''; display: block; height: calc(var(--w) * .064); margin-top: calc(var(--w) * .01); border-radius: 99px; background: var(--frame) }
+.nk-lid { position: relative; display: block; box-sizing: border-box; height: calc(var(--w) * .65); margin: 0 calc(var(--w) * .04); padding: calc(var(--w) * .024) calc(var(--w) * .024) calc(var(--w) * .02); border-radius: calc(var(--w) * .06) calc(var(--w) * .06) 0 0; background: var(--frame); transform-origin: 50% 100%; transition: transform .24s var(--in-out) }
+.nk-lid::before { content: ''; position: absolute; inset: auto 0 calc(100% - var(--w) * .0145); height: calc(var(--w) * .1745); background: var(--frame); -webkit-mask: url(/images/cloud-ears.svg) 0 0 / 100% 100%; mask: url(/images/cloud-ears.svg) 0 0 / 100% 100% }
+.nk-screen { position: relative; display: grid; place-items: center; height: 100%; border-radius: calc(var(--w) * .037) calc(var(--w) * .037) 0 0; background: var(--colour); overflow: hidden }
+.nk-eyes { display: flex; justify-content: space-between; width: calc(var(--w) * .29); height: calc(var(--w) * .19) }
+.nk-eyes s { width: calc(var(--w) * .08); height: 100%; border-radius: 999px; background: var(--eye); transform: translate(calc(var(--dx, 0) * var(--w) * .09), calc(var(--dy, 0) * var(--w) * .07)); transition: transform .16s var(--in-out) }
+.nk.is-blinking s { animation: nk-blink .24s 1 }
+@keyframes nk-blink { 50% { scale: 1.3 .14 } }
+.nk[data-shut] .nk-lid { transform: scaleY(0) }
+
+.nk.purple { --colour: #b57dff } .nk.yellow { --colour: #f6c400 } .nk.blue { --colour: #7dbbf0 }
+.nk.orange { --colour: #ee8d5a } .nk.green { --colour: #8fd18a } .nk.pink { --colour: #ff9fc4 }
+/* On a white page: black frame, deeper purple, white eyes. Other colours keep black eyes. */
+.nk.on-light { --frame: #000 } .nk.on-light.purple { --colour: #8b45f7; --eye: #fff }
+@media (prefers-reduced-motion: reduce) { .nk *, .nk { animation: none !important; transition: none !important } }

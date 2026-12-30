@@ -1,0 +1,4 @@
+.missing { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.2em; padding: 14svh var(--lid-side) 8svh }
+.missing .nk { --w: min(56vw, 34svh) }
+.missing h1 { font-size: clamp(38px, 7.1vw, 120px) }
+.missing a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: .2em; text-decoration-thickness: .08em }
