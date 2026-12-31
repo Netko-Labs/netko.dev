@@ -33,3 +33,7 @@
 @keyframes skid { 0%, 60% { opacity: 0 } }
 @keyframes drift { 0% { translate: 0 3% } 100% { translate: 0 -5% } }
 @keyframes startle { 14% { transform: translateY(-5%) scale(.97, 1.05) } 46% { transform: scale(1.035, .955) } 72% { transform: scale(.99, 1.01) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .thing > *, .thing g path { animation: none !important }
+}
