@@ -1,7 +1,7 @@
 import { LandingPage } from '@/components/landing-page'
+import { MissingPage } from '@/components/missing-page'
+import type { PageProps } from '@/types'
 
-export function App() {
-  return <LandingPage />
+export default function App({ page }: PageProps) {
+  return page.kind === 'home' ? <LandingPage /> : <MissingPage />
 }
-
-export default App

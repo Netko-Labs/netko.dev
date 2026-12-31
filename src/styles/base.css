@@ -1,0 +1,11 @@
+@font-face { font-family: Onest; src: url(/fonts/onest.woff2) format('woff2'); font-weight: 100 900; font-display: block }
+* { box-sizing: border-box; margin: 0 }
+:root, .day { --ground: #fff; --ink: #000 }
+/* --floor is where the laptops stand on the first screen, --show how long the stage lasts. */
+:root { --floor: 93svh; --show: 960svh; --lid-side: 5.5vw; --pad: 0px; --top: 16svh; --body: clamp(17px, min(1.7vw, 3svh), 42px); background: var(--ground); -webkit-text-size-adjust: 100% }
+.night { --ground: #000; --ink: #fff }
+body { font: 500 var(--body)/1.38 Onest, sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased }
+a { color: inherit }
+a:focus-visible, .cord:focus-visible .orb { outline: 4px solid var(--ink); outline-offset: 5px; border-radius: 8px }
+.cord:focus-visible { outline: none }
+.cord:focus-visible .orb { border-radius: 50% }
