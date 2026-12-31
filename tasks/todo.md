@@ -18,10 +18,10 @@
 
 - [x] Rebuild the homepage as "Day and night": the four layers in order, then the tools.
 - [x] Remove the waitlist, product pages and old design. Redirect the old addresses.
-- [ ] When netko.cloud is live, revert the commit that points Netko Cloud links to GitHub.
+- [ ] Publish netko.cloud and toasti.dev. The homepage already links to both.
 - [ ] Redraw the Netko Cloud and DashiOs scenes to match their new descriptions.
 - [ ] Try the page on a real iPhone, a real Android phone and Firefox.
 - [ ] Record one job running through Washi, Toasti and DashiOs.
 - [ ] Compare DashiOs with a screenshot-only agent on the same 10 tasks: success rate and time.
 - [ ] Decide who pays first, developers or Washi teams.
-- [ ] Link Toasti to toasti.dev when the domain responds.
+- [ ] Redirect `/products/toasti` to toasti.dev when the domain responds.

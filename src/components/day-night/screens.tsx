@@ -1,5 +1,5 @@
 import { Still } from '@/components/day-night/actors'
-import { github } from '@/content/links'
+import { github, netkoCloud } from '@/content/links'
 import type { LayerProps } from '@/types'
 
 export function Hero() {
@@ -97,8 +97,11 @@ export function Morning() {
           You closed your laptop. Your agents kept going, each on its own DashiOs&nbsp;computer.
         </p>
         <p className="doors">
-          <a className="go" href={github}>
-            See our GitHub
+          <a className="go" href={netkoCloud}>
+            Go to netko.cloud
+          </a>{' '}
+          <a className="github" href={github}>
+            GitHub
           </a>
         </p>
       </div>

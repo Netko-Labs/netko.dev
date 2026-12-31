@@ -1,4 +1,4 @@
-import { github } from '@/content/links'
+import { netkoCloud } from '@/content/links'
 import type { Layer } from '@/types'
 
 export const layers: Layer[] = [
@@ -7,8 +7,8 @@ export const layers: Layer[] = [
     name: 'Netko Cloud',
     role: 'Infrastructure',
     text: 'Full desktops in the cloud for AI agents, each in its own secure sandbox. Deploy your team’s agents, or build your own product on\u00a0top.',
-    href: github,
-    linkLabel: 'Netko Labs on GitHub',
+    href: netkoCloud,
+    linkLabel: 'netko.cloud',
     icon: '/images/netko-cloud-light.svg',
     nightIcon: '/images/netko-cloud-dark.svg',
   },
@@ -27,8 +27,8 @@ export const layers: Layer[] = [
     name: 'Toasti',
     role: 'Browser · Open source',
     text: 'The browser built for agents first. Bring any agent and let it browse, click and fill in forms. Take over whenever you\u00a0want.',
-    href: `${github}/toasti`,
-    linkLabel: 'Toasti on GitHub',
+    href: 'https://toasti.dev',
+    linkLabel: 'toasti.dev',
     icon: '/images/toasti.webp',
   },
   {

@@ -10,9 +10,10 @@ test('products come in the agreed order', () => {
   expect(found).toEqual(['cloud', 'dashi', 'toasti', 'washi'])
 })
 
-test('there is no form, and no link to netko.cloud until it is live', () => {
+test('there is no form, only links to the product sites', () => {
   expect(html).not.toMatch(/<form|<input/)
-  expect(html).not.toContain('netko.cloud')
+  expect(html).toContain('href="https://netko.cloud"')
+  expect(html).toContain('href="https://toasti.dev"')
 })
 
 test('the copy keeps to the house rules', () => {
